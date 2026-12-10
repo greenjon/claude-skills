@@ -28,3 +28,6 @@ asks before releasing, pushing or opening the merge request.
   merge request for you; otherwise it gives you the web steps.
 
 Each F-Droid build takes 10–30 minutes; Claude runs them in the background.
+
+F-Droid usually turns away apps younger than about 3 months unless you already have apps there. Claude checks this
+first and tells you how likely acceptance is before you put in the work.

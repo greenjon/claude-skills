@@ -23,6 +23,22 @@ Flutter/React Native, apps signed only by Play App Signing, and apps that need a
   their account. Check for `glab` (`glab auth status`); otherwise give them the web steps.
 - Network use: does the app talk to a non-free service? That may need an `AntiFeatures:` entry (NonFreeNet etc.).
 
+### Tell the user how likely acceptance is, before any real work
+
+F-Droid reviewers usually reject **new apps less than about 3 months old** (judged by the first commit and the
+first public release), unless the developer already has apps on F-Droid; even then a very young app may be turned
+away or asked to wait. Check before investing hours:
+
+- App age: `git log --reverse --format='%ad %s' --date=short | head -1` and the date of the first release/tag.
+- Existing F-Droid apps by the developer: ask, and search a fdroiddata clone
+  (`grep -l -i -E 'github.com/<owner>/|AuthorName: <name>' metadata/*.yml`) or https://f-droid.org/packages/.
+
+Then say plainly what to expect, for example: "Your app is 3 weeks old and you have no apps on F-Droid, so the merge
+request will most likely be closed as too young. The reproducible-build work (steps 1–4) is still worth doing now: it
+also improves your GitHub releases, and you can open the MR when the app is older." Let the user decide whether to go
+ahead, do the preparation only, or wait. If they go ahead, mention the app's age and the developer's existing F-Droid
+apps in the MR's review notes.
+
 Never publish a release, push a tag, push to the fork or open the MR without the user's go-ahead. Show them the MR text
 before opening it.
 
@@ -69,7 +85,18 @@ Services, Firebase, crash reporters with closed SDKs) block inclusion; they need
 - Store listing in the app repo, Fastlane layout (F-Droid reads it from the tagged commit):
   `fastlane/metadata/android/en-US/{title.txt, short_description.txt (≤80 chars), full_description.txt,
   images/icon.png (512×512), images/phoneScreenshots/1.png…, changelogs/<versionCode>.txt}`.
-  Screenshots: an emulator with demo data works well; ask before using any real personal data or devices.
+- **Screenshots:** check `fastlane/metadata/android/en-US/images/phoneScreenshots/` (and the README). F-Droid lists apps
+  without them, but a listing with none looks unfinished and reviewers ask for them. If there are none, suggest to the
+  user that you run the app in an emulator and capture some, and ask before doing it:
+  - Use an emulator (`emulator -list-avds`; create one with `avdmanager` if needed), not the user's phone, and never
+    the user's real data, accounts or personal files. Generate demo content instead (e.g. placeholder media, sample
+    entries with made-up names).
+  - Clean status bar: SystemUI demo mode (`adb shell settings put global sysui_demo_allowed 1`, then
+    `am broadcast -a com.android.systemui.demo -e command enter`, `… -e command clock -e hhmm 1000`,
+    `… -e command notifications -e visible false`, `… -e command network -e wifi show -e level 4 -e fully true`).
+  - Drive the UI with `adb shell input tap/swipe` (find coordinates with `uiautomator dump`), capture with
+    `adb exec-out screencap -p > N.png`, and look at each capture before keeping it.
+  - 3–6 shots of the main screens, named `1.png`, `2.png`, …; leave demo mode and shut the emulator down afterwards.
 - Document the release rules for the developer in `docs/fdroid/README.md` (see step 6).
 
 ## 4. Prove it matches, locally, before releasing
