@@ -1,0 +1,6 @@
+{
+  "name": "fdroid-publish",
+  "description": "Publish an Android app on F-Droid as a reproducible build signed with your own key",
+  "version": "1.0.0",
+  "author": { "name": "greenjon" }
+}

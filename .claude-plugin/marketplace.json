@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "greenjon",
+  "description": "Claude Code skills by greenjon",
+  "owner": { "name": "greenjon" },
+  "plugins": [
+    {
+      "name": "fdroid-publish",
+      "description": "Publish an Android app on F-Droid as a reproducible build signed with your own key",
+      "source": "./plugins/fdroid-publish",
+      "category": "development",
+      "homepage": "https://github.com/greenjon/claude-skills/tree/main/plugins/fdroid-publish"
+    }
+  ]
+}

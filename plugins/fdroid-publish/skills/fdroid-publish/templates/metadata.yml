@@ -1,0 +1,43 @@
+# F-Droid metadata for a reproducible build. Save as docs/fdroid/<applicationId>.yml in the app repo;
+# it becomes metadata/<applicationId>.yml in fdroiddata. Delete the comments and the lines that don't apply.
+# Reference: https://f-droid.org/docs/Build_Metadata_Reference/
+Categories:
+  - Multimedia            # see fdroiddata config/categories.yml for the list
+License: GPL-3.0-or-later  # SPDX identifier
+AuthorName: yourname       # any name; required
+SourceCode: https://github.com/OWNER/REPO
+IssueTracker: https://github.com/OWNER/REPO/issues
+Changelog: https://github.com/OWNER/REPO/releases
+
+AutoName: App Name
+
+RepoType: git
+Repo: https://github.com/OWNER/REPO.git
+# The signed APK F-Droid compares with; %v = versionName. Must match the release asset name exactly.
+Binaries: https://github.com/OWNER/REPO/releases/download/v%v/app-release.apk
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: 0123456789abcdef0123456789abcdef01234567   # full hash of the v1.0.0 tag's commit
+    subdir: app
+    # submodules: true
+    # sudo:                      # only for native builds that need host tools
+    #   - apt-get update
+    #   - apt-get install -y make gcc libc6-dev
+    gradle:
+      - yes
+    # scandelete:                # unused prebuilt files that F-Droid's scanner rejects
+    #   - third_party/lib/prebuilt
+    # build:                     # runs in subdir before Gradle
+    #   - sdkmanager 'cmake;3.31.6'
+    #   - ANDROID_NDK_HOME=$$NDK$$ ../scripts/build_native.sh
+    # ndk: 29.0.14206865         # same version as ndkVersion in Gradle
+
+# SHA-256 of the release signing certificate: apksigner verify --print-certs app-release.apk
+AllowedAPKSigningKeys: 0000000000000000000000000000000000000000000000000000000000000000
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
